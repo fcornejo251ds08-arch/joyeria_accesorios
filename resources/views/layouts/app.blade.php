@@ -1,14 +1,57 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('titulo', 'Inicio') · {{ config('app.name') }}</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <style>
+        /* Paleta personalizada: Marrón Elegante y Dorado Joyería */
+        :root {
+            --pico-primary: #b8860b;           /* Dorado clásico */
+            --pico-primary-hover: #966c08;     /* Dorado oscuro al pasar el mouse */
+            --pico-primary-focus: rgba(184, 134, 11, 0.25);
+            --pico-background-color: #faf6f0;  /* Crema cálido muy suave */
+            --pico-color: #3e2723;             /* Marrón chocolate profundo para textos */
+            --pico-h1-color: #2c1a16;
+            --pico-h2-color: #3e2723;
+            --pico-muted-color: #6d4c41;
+            --pico-muted-border-color: #d7ccc8;
+            --pico-card-background-color: #ffffff;
+        }
+
+        body > header {
+            background-color: #2c1a16;         /* Barra superior marrón oscuro */
+            border-bottom: 3px solid #d4af37;  /* Línea inferior dorada */
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        body > header nav strong {
+            color: #f3d27a;                    /* Título principal en dorado brillante */
+            letter-spacing: 0.5px;
+        }
+
+        body > header nav a {
+            color: #efebe9;                    /* Enlaces en blanco hueso */
+        }
+
+        body > header nav a:hover {
+            color: #f3d27a;                    /* Enlaces en dorado al pasar el cursor */
+        }
+
+        body > footer {
+            border-top: 1px solid #d7ccc8;
+            padding-top: 1rem;
+            margin-top: 3rem;
+            color: #6d4c41;
+        }
+    </style>
 </head>
 <body>
-    <header class="container">
-        <nav>
+    <header>
+        <nav class="container">
             <ul><li><strong>{{ config('app.name') }}</strong></li></ul>
             <ul>
                 <li><a href="{{ route('inicio') }}">Inicio</a></li>
