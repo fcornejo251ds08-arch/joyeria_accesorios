@@ -29,6 +29,12 @@
 
     <div class="acciones">
         <a href="{{ route('clientes.edit', $cliente) }}" role="button">Editar</a>
+        <form method="POST" action="{{ route('clientes.destroy', $cliente) }}"
+              onsubmit="return confirm('¿Eliminar a este cliente?')">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="secondary">Eliminar</button>
+        </form>
         <a href="{{ route('clientes.index') }}">Volver al listado</a>
     </div>
 @endsection
