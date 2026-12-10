@@ -59,6 +59,7 @@
                 <li><a href="#">Productos</a></li>
                 <li><a href="#">Ventas</a></li>
                 <li><a href="#">Usuarios</a></li>
+                <li><a href="{{ route('clientes.index') }}">Clientes</a></li>
             </ul>
         </nav>
     </header>
