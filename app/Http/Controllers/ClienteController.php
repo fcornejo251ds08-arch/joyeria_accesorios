@@ -40,36 +40,43 @@ class ClienteController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-   public function store(StoreClienteRequest $request)
+  public function store(StoreClienteRequest $request)
     {
-        Cliente::create($request->validated());
+        $cliente = Cliente::create($request->validated());
 
-        return redirect()->route('clientes.index')
+        return redirect()->route('clientes.show', $cliente)
             ->with('ok', 'Cliente registrado correctamente.');
     }
-
     /**
      * Display the specified resource.
      */
-    public function show(Cliente $cliente)
+  public function show(Cliente $cliente)
     {
-        //
-    }
+        $ventas = $cliente->ventas()
+            ->with(['producto', 'vendedor'])
+            ->latest('fecha_venta')
+            ->take(5)
+            ->get();
 
+        return view('clientes.show', compact('cliente', 'ventas'));
+    }
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Cliente $cliente)
+ public function edit(Cliente $cliente)
     {
-        //
+        return view('clientes.edit', compact('cliente'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateClienteRequest $request, Cliente $cliente)
+   public function update(UpdateClienteRequest $request, Cliente $cliente)
     {
-        //
+        $cliente->update($request->validated());
+
+        return redirect()->route('clientes.show', $cliente)
+            ->with('ok', 'Datos del cliente actualizados.');
     }
 
     /**
