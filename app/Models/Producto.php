@@ -21,6 +21,13 @@ class Producto extends Model
         'estado',
     ];
 
+    public const MATERIALES = [
+        'Oro',
+        'Plata 925',
+        'Acero',
+        'Fantasía',
+    ];
+
     protected function casts(): array
     {
         return ['precio' => 'decimal:2'];
