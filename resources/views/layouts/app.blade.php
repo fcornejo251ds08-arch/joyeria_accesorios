@@ -61,7 +61,7 @@
             <ul><li><strong>{{ config('app.name') }}</strong></li></ul>
             <ul>
                 <li><a href="{{ route('inicio') }}">Inicio</a></li>
-                <li><a href="#">Categorías</a></li>
+                <li><a href="{{ route('categorias.index') }}">Categorías</a></li>
                 <li><a href="{{ route('productos.index') }}">Productos</a></li>
                 <li><a href="#">Ventas</a></li>
                 <li><a href="#">Usuarios</a></li>
@@ -76,6 +76,15 @@
         @endif
         @if (session('error'))
             <article class="aviso-error">{{ session('error') }}</article>
+        @endif
+        @if ($errors->any())
+            <article class="aviso-error">
+                <ul style="margin:0;">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </article>
         @endif
 
         @yield('contenido')
