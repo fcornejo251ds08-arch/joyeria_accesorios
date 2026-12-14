@@ -11,9 +11,29 @@ class ProductoController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+  public function index(Request $request)
     {
-        //
+        $buscar   = trim($request->input('buscar', ''));
+        $material = $request->input('material');
+        $estado   = $request->input('estado', 'activos');
+
+        $productos = Producto::with('categoria')
+            ->deMaterial($material)
+            ->when($estado === 'activos', fn ($q) => $q->activos())
+            ->when($estado === 'inactivos', fn ($q) => $q->where('estado', 'inactivo'))
+            ->when($buscar, function ($q, $buscar) {
+                $q->where(function ($q) use ($buscar) {
+                    $q->where('nombre', 'ilike', "%$buscar%")
+                      ->orWhere('codigo', 'ilike', "$buscar%");
+                });
+            })
+            ->withCount('ventas')
+            ->orderBy('nombre')
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('productos.index',
+            compact('productos', 'buscar', 'material', 'estado'));
     }
 
     /**
