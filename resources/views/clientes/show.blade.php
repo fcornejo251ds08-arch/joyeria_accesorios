@@ -28,6 +28,9 @@
     @endforelse
 
     <div class="acciones">
+        @if (auth()->user()->tieneRol('administrador', 'vendedor'))
+            <a href="{{ route('reservas.create', ['cliente_id' => $cliente->id]) }}" role="button">Programar reserva</a>
+        @endif
         <a href="{{ route('clientes.edit', $cliente) }}" role="button">Editar</a>
         <form method="POST" action="{{ route('clientes.destroy', $cliente) }}"
               onsubmit="return confirm('¿Eliminar a este cliente?')">

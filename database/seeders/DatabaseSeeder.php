@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             ClienteSeeder::class,
             ProductoSeeder::class,
             VentaSeeder::class,
+            ReservaSeeder::class,
         ]);
     }
 }

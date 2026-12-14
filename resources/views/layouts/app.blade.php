@@ -58,6 +58,10 @@
         .acciones    { display: flex; gap: 1rem; align-items: center; }
         .estado-activo   { background: #e6f2ea; color: #2f7d52; }
         .estado-inactivo { background: #f6e3e3; color: #b3261e; }
+        .est-pendiente   { background: #fff3cd; color: #6d4c00; }
+        .est-confirmada  { background: #e8dfd5; color: #3e2723; }
+        .est-atendida    { background: #e6f2ea; color: #2f7d52; }
+        .est-cancelada   { background: #f6e3e3; color: #8c2520; }
     </style>
 </head>
 <body>
@@ -71,6 +75,7 @@
                     <li><a href="{{ route('categorias.index') }}">Categorías</a></li>
                     <li><a href="{{ route('productos.index') }}">Productos</a></li>
                     <li><a href="{{ route('ventas.index') }}">Ventas</a></li>
+                    <li><a href="{{ route('reservas.index') }}">Reservas</a></li>
                     <li><a href="{{ route('clientes.index') }}">Clientes</a></li>
                     @if (auth()->user()->tieneRol('administrador'))
                         <li><a href="{{ route('usuarios.index') }}">Usuarios</a></li>

@@ -3,6 +3,7 @@
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ProductoController;
+use App\Http\Controllers\ReservaController;
 use App\Http\Controllers\SesionController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VentaController;
@@ -51,6 +52,9 @@ Route::middleware('auth')->group(function () {
 
         Route::resource('ventas', VentaController::class)
             ->only(['create', 'store']);
+
+        Route::resource('reservas', ReservaController::class)
+            ->only(['create', 'store', 'edit', 'update']);
     });
 
     // Cualquier usuario autenticado (lectura — siempre al final)
@@ -61,5 +65,9 @@ Route::middleware('auth')->group(function () {
     Route::resource('productos', ProductoController::class)
         ->only(['index', 'show']);
     Route::resource('ventas', VentaController::class)
+        ->only(['index', 'show']);
+    Route::patch('reservas/{reserva}/estado', [ReservaController::class, 'cambiarEstado'])
+        ->name('reservas.estado');
+    Route::resource('reservas', ReservaController::class)
         ->only(['index', 'show']);
 });
