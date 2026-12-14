@@ -41,6 +41,9 @@
             color: #f3d27a;                    /* Enlaces en dorado al pasar el cursor */
         }
 
+        nav form   { margin: 0; }
+        nav button { margin: 0; padding: .35rem .9rem; }
+
         body > footer {
             border-top: 1px solid #d7ccc8;
             padding-top: 1rem;
@@ -59,14 +62,32 @@
     <header>
         <nav class="container">
             <ul><li><strong>{{ config('app.name') }}</strong></li></ul>
-            <ul>
-                <li><a href="{{ route('inicio') }}">Inicio</a></li>
-                <li><a href="{{ route('categorias.index') }}">Categorías</a></li>
-                <li><a href="{{ route('productos.index') }}">Productos</a></li>
-                <li><a href="#">Ventas</a></li>
-                <li><a href="#">Usuarios</a></li>
-                <li><a href="{{ route('clientes.index') }}">Clientes</a></li>
-            </ul>
+
+            @auth
+                <ul>
+                    <li><a href="{{ route('inicio') }}">Inicio</a></li>
+                    <li><a href="#">Categorías</a></li>
+                    <li><a href="{{ route('productos.index') }}">Productos</a></li>
+                    <li><a href="#">Ventas</a></li>
+                    <li><a href="{{ route('clientes.index') }}">Clientes</a></li>
+                    @if (auth()->user()->tieneRol('administrador'))
+                        <li><a href="{{ route('usuarios.index') }}">Usuarios</a></li>
+                    @endif
+                </ul>
+                <ul>
+                    <li>
+                        <small style="color: #efebe9;">
+                            {{ auth()->user()->name }} · {{ auth()->user()->nombreRol() }}
+                        </small>
+                    </li>
+                    <li>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="secondary outline">Salir</button>
+                        </form>
+                    </li>
+                </ul>
+            @endauth
         </nav>
     </header>
 

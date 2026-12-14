@@ -92,7 +92,7 @@ class ProductoController extends Controller
 
     private function soloAdmin(): void
     {
-        abort_unless(auth()->user()?->rol === 'admin', 403, 'Solo el administrador puede gestionar productos.');
+        abort_unless(auth()->user()?->tieneRol('administrador'), 403, 'Solo el administrador puede gestionar productos.');
     }
 
     private function validar(Request $request, ?Producto $producto = null): array

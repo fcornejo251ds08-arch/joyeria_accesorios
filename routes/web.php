@@ -1,9 +1,9 @@
 <?php
 
-use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\SesionController;
+use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
 
 // Solo para quien NO ha iniciado sesión
@@ -21,13 +21,30 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [SesionController::class, 'destroy'])
         ->name('logout');
 
-    Route::resource('clientes', ClienteController::class);
+    // Solo administrador
+    Route::middleware('rol:administrador')->group(function () {
+        Route::resource('clientes', ClienteController::class)
+            ->only(['destroy']);
 
-    Route::resource('categorias', CategoriaController::class)
-        ->except(['show']);
+        Route::resource('productos', ProductoController::class)
+            ->only(['create', 'store', 'edit', 'update']);
+        Route::patch('productos/{producto}/estado', [ProductoController::class, 'cambiarEstado'])
+            ->name('productos.estado');
 
+        Route::resource('usuarios', UsuarioController::class)
+            ->parameters(['usuarios' => 'usuario'])
+            ->except(['show']);
+    });
+
+    // Administrador y vendedor
+    Route::middleware('rol:administrador,vendedor')->group(function () {
+        Route::resource('clientes', ClienteController::class)
+            ->only(['create', 'store', 'edit', 'update']);
+    });
+
+    // Cualquier usuario autenticado (lectura — siempre al final)
+    Route::resource('clientes', ClienteController::class)
+        ->only(['index', 'show']);
     Route::resource('productos', ProductoController::class)
-        ->except(['destroy']);
-    Route::patch('productos/{producto}/estado', [ProductoController::class, 'cambiarEstado'])
-        ->name('productos.estado');
+        ->only(['index', 'show']);
 });
