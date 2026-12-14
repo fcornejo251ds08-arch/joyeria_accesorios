@@ -36,6 +36,7 @@ class ProductoController extends Controller
 
     public function create()
     {
+        $this->soloAdmin();
         $categorias = Categoria::orderBy('nombre')->get();
 
         return view('productos.create', compact('categorias'));
@@ -43,6 +44,7 @@ class ProductoController extends Controller
 
     public function store(Request $request)
     {
+        $this->soloAdmin();
         $datos = $this->validar($request);
 
         $producto = Producto::create($datos);
@@ -61,6 +63,7 @@ class ProductoController extends Controller
 
     public function edit(Producto $producto)
     {
+        $this->soloAdmin();
         $categorias = Categoria::orderBy('nombre')->get();
 
         return view('productos.edit', compact('producto', 'categorias'));
@@ -68,6 +71,7 @@ class ProductoController extends Controller
 
     public function update(Request $request, Producto $producto)
     {
+        $this->soloAdmin();
         $datos = $this->validar($request, $producto);
 
         $producto->update($datos);
@@ -75,6 +79,20 @@ class ProductoController extends Controller
         return redirect()
             ->route('productos.show', $producto)
             ->with('ok', 'Producto actualizado correctamente.');
+    }
+
+    public function cambiarEstado(Producto $producto)
+    {
+        $this->soloAdmin();
+        $nuevoEstado = $producto->estado === 'activo' ? 'inactivo' : 'activo';
+        $producto->update(['estado' => $nuevoEstado]);
+
+        return back()->with('ok', "Producto marcado como {$nuevoEstado}.");
+    }
+
+    private function soloAdmin(): void
+    {
+        abort_unless(auth()->user()?->rol === 'admin', 403, 'Solo el administrador puede gestionar productos.');
     }
 
     private function validar(Request $request, ?Producto $producto = null): array

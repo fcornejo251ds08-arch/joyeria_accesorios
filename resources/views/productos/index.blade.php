@@ -4,7 +4,9 @@
 @section('contenido')
     <div style="display:flex; justify-content:space-between; align-items:center;">
         <h1>Productos</h1>
-        <a href="{{ route('productos.create') }}" role="button">+ Nuevo producto</a>
+        @if (auth()->user()?->rol === 'admin')
+            <a href="{{ route('productos.create') }}" role="button">+ Nuevo producto</a>
+        @endif
     </div>
 
     <form method="GET">
@@ -57,14 +59,16 @@
                     <td>
                         <div class="acciones">
                             <a href="{{ route('productos.show', $producto) }}">Ver</a>
-                            <a href="{{ route('productos.edit', $producto) }}">Editar</a>
-                            <form method="POST" action="{{ route('productos.estado', $producto) }}" style="margin:0;">
-                                @csrf
-                                @method('PATCH')
-                                <button type="submit" class="outline" style="padding: 0.2rem 0.6rem; font-size: 0.85rem;">
-                                    {{ $producto->estado === 'activo' ? 'Desactivar' : 'Activar' }}
-                                </button>
-                            </form>
+                            @if (auth()->user()?->rol === 'admin')
+                                <a href="{{ route('productos.edit', $producto) }}">Editar</a>
+                                <form method="POST" action="{{ route('productos.estado', $producto) }}" style="margin:0;">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="outline" style="padding: 0.2rem 0.6rem; font-size: 0.85rem;">
+                                        {{ $producto->estado === 'activo' ? 'Desactivar' : 'Activar' }}
+                                    </button>
+                                </form>
+                            @endif
                         </div>
                     </td>
                 </tr>
