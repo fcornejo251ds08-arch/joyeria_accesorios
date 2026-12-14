@@ -54,7 +54,19 @@
                     <td>S/ {{ number_format($producto->precio, 2) }}</td>
                     <td>{{ $producto->stock }}</td>
                     <td><x-estado :estado="$producto->estado" /></td>
-                    <td><a href="{{ route('productos.show', $producto) }}">Ver</a></td>
+                    <td>
+                        <div class="acciones">
+                            <a href="{{ route('productos.show', $producto) }}">Ver</a>
+                            <a href="{{ route('productos.edit', $producto) }}">Editar</a>
+                            <form method="POST" action="{{ route('productos.estado', $producto) }}" style="margin:0;">
+                                @csrf
+                                @method('PATCH')
+                                <button type="submit" class="outline" style="padding: 0.2rem 0.6rem; font-size: 0.85rem;">
+                                    {{ $producto->estado === 'activo' ? 'Desactivar' : 'Activar' }}
+                                </button>
+                            </form>
+                        </div>
+                    </td>
                 </tr>
             @empty
                 <tr>

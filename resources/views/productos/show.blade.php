@@ -17,6 +17,15 @@
 
     <div class="acciones">
         <a href="{{ route('productos.edit', $producto) }}" role="button">Editar producto</a>
+
+        <form method="POST" action="{{ route('productos.estado', $producto) }}" style="margin:0;">
+            @csrf
+            @method('PATCH')
+            <button type="submit" class="outline">
+                {{ $producto->estado === 'activo' ? 'Desactivar' : 'Activar' }}
+            </button>
+        </form>
+
         <a href="{{ route('productos.index') }}" role="button" class="secondary">Volver al listado</a>
     </div>
 @endsection
