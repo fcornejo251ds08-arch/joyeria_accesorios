@@ -24,8 +24,9 @@ class Venta extends Model
     protected function casts(): array
     {
         return [
+            'cantidad' => 'integer',
+            'total' => 'decimal:2',
             'fecha_venta' => 'datetime',
-            'total'       => 'decimal:2',
         ];
     }
 

@@ -21,8 +21,8 @@ class ProductoController extends Controller
             ->when($estado === 'inactivos', fn ($q) => $q->where('estado', 'inactivo'))
             ->when($buscar, function ($q, $buscar) {
                 $q->where(function ($q) use ($buscar) {
-                    $q->where('nombre', 'ilike', "%$buscar%")
-                      ->orWhere('codigo', 'ilike', "$buscar%");
+                    $q->where('nombre', 'like', "%$buscar%")
+                      ->orWhere('codigo', 'like', "$buscar%");
                 });
             })
             ->withCount('ventas')

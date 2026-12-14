@@ -19,8 +19,8 @@ return new class extends Migration
             $table->string('material', 60);
             $table->decimal('precio', 10, 2);
             $table->integer('stock')->default(0);
-            $table->enum('estado', ['disponible', 'agotado', 'descontinuado'])
-                  ->default('disponible');
+            $table->enum('estado', ['activo', 'inactivo'])
+                  ->default('activo');
             $table->timestamps();
 
             $table->index(['categoria_id', 'estado']);

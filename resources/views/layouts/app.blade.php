@@ -8,11 +8,13 @@
     <style>
         /* Paleta personalizada: Marrón Elegante y Dorado Joyería */
         :root {
-            --pico-primary: #b8860b;           /* Dorado clásico */
-            --pico-primary-hover: #966c08;     /* Dorado oscuro al pasar el mouse */
+            --pico-primary: #b8860b;                   /* Dorado clásico */
+            --pico-primary-background: #b8860b;        /* Fondo dorado para botones */
+            --pico-primary-hover: #966c08;             /* Dorado oscuro al pasar el mouse */
+            --pico-primary-hover-background: #966c08;  /* Fondo dorado oscuro al pasar el mouse */
             --pico-primary-focus: rgba(184, 134, 11, 0.25);
-            --pico-background-color: #faf6f0;  /* Crema cálido muy suave */
-            --pico-color: #3e2723;             /* Marrón chocolate profundo para textos */
+            --pico-background-color: #faf6f0;          /* Crema cálido muy suave */
+            --pico-color: #3e2723;                     /* Marrón chocolate profundo para textos */
             --pico-h1-color: #2c1a16;
             --pico-h2-color: #3e2723;
             --pico-muted-color: #6d4c41;
@@ -66,9 +68,9 @@
             @auth
                 <ul>
                     <li><a href="{{ route('inicio') }}">Inicio</a></li>
-                    <li><a href="#">Categorías</a></li>
+                    <li><a href="{{ route('categorias.index') }}">Categorías</a></li>
                     <li><a href="{{ route('productos.index') }}">Productos</a></li>
-                    <li><a href="#">Ventas</a></li>
+                    <li><a href="{{ route('ventas.index') }}">Ventas</a></li>
                     <li><a href="{{ route('clientes.index') }}">Clientes</a></li>
                     @if (auth()->user()->tieneRol('administrador'))
                         <li><a href="{{ route('usuarios.index') }}">Usuarios</a></li>

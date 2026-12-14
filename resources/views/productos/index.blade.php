@@ -4,7 +4,7 @@
 @section('contenido')
     <div style="display:flex; justify-content:space-between; align-items:center;">
         <h1>Productos</h1>
-        @if (auth()->user()?->rol === 'admin')
+        @if (auth()->user()?->rol === 'administrador')
             <a href="{{ route('productos.create') }}" role="button">+ Nuevo producto</a>
         @endif
     </div>
@@ -59,7 +59,7 @@
                     <td>
                         <div class="acciones">
                             <a href="{{ route('productos.show', $producto) }}">Ver</a>
-                            @if (auth()->user()?->rol === 'admin')
+                            @if (auth()->user()?->rol === 'administrador')
                                 <a href="{{ route('productos.edit', $producto) }}">Editar</a>
                                 <form method="POST" action="{{ route('productos.estado', $producto) }}" style="margin:0;">
                                     @csrf

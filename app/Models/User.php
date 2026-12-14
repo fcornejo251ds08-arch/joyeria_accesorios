@@ -34,6 +34,7 @@ class User extends Authenticatable
     public const ROLES = [
         'administrador' => 'Administrador',
         'vendedor'      => 'Vendedor',
+        'almacenero'    => 'Almacenero',
     ];
 
     public function tieneRol(string ...$roles): bool

@@ -18,11 +18,11 @@ class ProductoFactory extends Factory
                 'Cadena Veneciana', 'Sortija Compromiso',
             ]) . ' ' . fake()->word(),
             'material'     => fake()->randomElement([
-                'Oro 18k', 'Plata 925', 'Oro Rosa 14k', 'Acero Quirúrgico', 'Baño de Oro',
+                'Oro', 'Plata 925', 'Acero', 'Fantasía',
             ]),
             'precio'       => fake()->randomFloat(2, 45, 1850),
             'stock'        => fake()->numberBetween(2, 35),
-            'estado'       => 'disponible',
+            'estado'       => 'activo',
         ];
     }
 }

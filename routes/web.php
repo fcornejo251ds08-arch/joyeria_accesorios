@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\SesionController;
 use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\VentaController;
 use Illuminate\Support\Facades\Route;
 
 // Solo para quien NO ha iniciado sesión
@@ -23,6 +25,9 @@ Route::middleware('auth')->group(function () {
 
     // Solo administrador
     Route::middleware('rol:administrador')->group(function () {
+        Route::resource('categorias', CategoriaController::class)
+            ->only(['create', 'store', 'edit', 'update', 'destroy']);
+
         Route::resource('clientes', ClienteController::class)
             ->only(['destroy']);
 
@@ -30,6 +35,9 @@ Route::middleware('auth')->group(function () {
             ->only(['create', 'store', 'edit', 'update']);
         Route::patch('productos/{producto}/estado', [ProductoController::class, 'cambiarEstado'])
             ->name('productos.estado');
+
+        Route::resource('ventas', VentaController::class)
+            ->only(['destroy']);
 
         Route::resource('usuarios', UsuarioController::class)
             ->parameters(['usuarios' => 'usuario'])
@@ -40,11 +48,18 @@ Route::middleware('auth')->group(function () {
     Route::middleware('rol:administrador,vendedor')->group(function () {
         Route::resource('clientes', ClienteController::class)
             ->only(['create', 'store', 'edit', 'update']);
+
+        Route::resource('ventas', VentaController::class)
+            ->only(['create', 'store']);
     });
 
     // Cualquier usuario autenticado (lectura — siempre al final)
+    Route::resource('categorias', CategoriaController::class)
+        ->only(['index', 'show']);
     Route::resource('clientes', ClienteController::class)
         ->only(['index', 'show']);
     Route::resource('productos', ProductoController::class)
+        ->only(['index', 'show']);
+    Route::resource('ventas', VentaController::class)
         ->only(['index', 'show']);
 });

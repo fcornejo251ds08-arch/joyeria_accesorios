@@ -19,7 +19,7 @@ class ClienteController extends Controller
         $clientes = Cliente::query()
             ->when($buscar, function ($consulta, $buscar) {
                 $consulta->where('dni', 'like', "$buscar%")
-                         ->orWhere('apellidos', 'ilike', "%$buscar%");
+                         ->orWhere('apellidos', 'like', "%$buscar%");
             })
             ->orderBy('apellidos')
             ->orderBy('nombres')
